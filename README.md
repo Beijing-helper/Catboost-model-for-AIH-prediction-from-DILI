@@ -83,7 +83,7 @@ be used to estimate model performance or prevalence.
 ```bash
 python3 -m unittest discover -s tests -v      # tests
 python3 tests/test_model_parity.py            # model parity only
-Rscript 03_model/03_apply_final_model.R       # R vs Python predictions (tolerance 1e-6)
+Rscript 03_model/03_apply_final_model.R       # apply the frozen model (R)
 Rscript run_all.R                             # full R pipeline
 ```
 

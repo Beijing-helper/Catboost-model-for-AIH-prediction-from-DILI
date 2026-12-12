@@ -2,7 +2,8 @@
 # run_all.R -- run the public analysis pipeline in order.
 #
 # Requirements: R >= 4.4, catboost (>= 1.2.5), pROC.
-# The five-minute dependency-free path is ./quickstart/run_demo.sh and does not need R.
+# This is the pure-R pipeline. The separate five-minute dependency-free demo is
+# ./quickstart/run_demo.sh and is not invoked here.
 #
 # Usage (from the repository root):
 #   Rscript run_all.R
@@ -40,14 +41,6 @@ steps <- c(
   "03_model/03_train_catboost.R"
 )
 
-if (nzchar(Sys.which("python3"))) {
-  message("\n=== quickstart Python scorer (for R-vs-Python parity) ===")
-  status <- system2("python3", c("quickstart/run_demo.py", "--quiet"), stdout = TRUE, stderr = TRUE)
-  if (!is.null(attr(status, "status")) && attr(status, "status") != 0) {
-    warning("Python quickstart failed; continuing with the R pipeline.")
-  }
-}
-
 steps <- c(steps, "03_model/03_apply_final_model.R", "04_thresholds/04_thresholds.R")
 if (!skip_figures) steps <- c(steps, "05_figures/05_figures.R")
 
@@ -68,10 +61,8 @@ for (f in c(
   "results/qc_report.csv",
   "results/baseline_by_split.csv",
   "results/performance_locked_model_R.csv",
-  "results/performance_demo.csv",
   "results/thresholds.csv",
-  "results/feature_importance_locked_model.csv",
-  "results/model_parity_R_vs_python.csv"
+  "results/feature_importance_locked_model.csv"
 )) {
   path <- file.path(REPO_ROOT, f)
   message(sprintf("  %-52s %s", f, if (file.exists(path)) "OK" else "missing"))
