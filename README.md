@@ -25,7 +25,7 @@ standard-library scorer (`model/catboost_model_pure.py`), validated against CatB
 
 ```r
 library(catboost)
-model <- catboost.load_model("catboost_model.cbm")
+model <- catboost.load_model("model/catboost_model.cbm")
 
 newdata <- data.frame(
   PAS_.Macrophages = factor("1", levels = c("0", "1", "2")),  # 0 absent, 1 scattered, 2 clustered
@@ -43,16 +43,16 @@ uses `PAS_Macrophages`. The adapter is in `R/utils.R`. To run the whole pipeline
 | Path | Purpose |
 |---|---|
 | `01_qc/` | Schema, missingness, duplicate-ID and split-integrity checks |
-| `03_features/` | Build the model-ready feature table |
-| `05_model/` | Train CatBoost on the synthetic split; apply the frozen model |
-| `06_thresholds/` | Threshold sweep and fixed-threshold sensitivity analysis |
-| `08_figures/` | ROC, calibration, decision-curve and feature-importance figures |
+| `02_features/` | Build the model-ready feature table |
+| `03_model/` | Train CatBoost on the synthetic split; apply the frozen model |
+| `04_thresholds/` | Threshold sweep and fixed-threshold sensitivity analysis |
+| `05_figures/` | ROC, calibration, decision-curve and feature-importance figures |
 | `model/` | Frozen model, pure-Python scorer, manifest, model card |
 | `data/` | Synthetic cohort (180 rows), generator and data note |
 | `data_dictionary.csv` | Field definitions |
 | `quickstart/` | Dependency-free demo and model-parity check |
 | `tests/` | Schema, parity and end-to-end tests |
-| `run_all.R` | Run 01_qc, 03_features, 05_model, 06_thresholds and 08_figures in order |
+| `run_all.R` | Run 01_qc, 02_features, 03_model, 04_thresholds and 05_figures in order |
 
 ## Model
 
@@ -83,7 +83,7 @@ be used to estimate model performance or prevalence.
 ```bash
 python3 -m unittest discover -s tests -v      # tests
 python3 tests/test_model_parity.py            # model parity only
-Rscript 05_model/05_apply_final_model.R       # R vs Python predictions (tolerance 1e-6)
+Rscript 03_model/03_apply_final_model.R       # R vs Python predictions (tolerance 1e-6)
 Rscript run_all.R                             # full R pipeline
 ```
 

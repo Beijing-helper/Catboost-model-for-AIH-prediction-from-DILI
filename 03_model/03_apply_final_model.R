@@ -1,5 +1,5 @@
 #!/usr/bin/env Rscript
-# 05_apply_final_model.R -- apply the locked model and write the performance table.
+# 03_apply_final_model.R -- apply the locked model and write the performance table.
 #
 # This is the R reference implementation for the locked .cbm model.  It is
 # expected to agree with quickstart/run_demo.py; the Python path is the

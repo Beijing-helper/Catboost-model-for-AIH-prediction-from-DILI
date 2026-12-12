@@ -1,9 +1,9 @@
 #!/usr/bin/env Rscript
-# 05_train_catboost.R -- retrain the CatBoost pipeline on the synthetic cohort.
+# 03_train_catboost.R -- retrain the CatBoost pipeline on the synthetic cohort.
 #
 # This is a *demonstration* of the training procedure, not the final model.
 # The locked model supplied as model/catboost_model.cbm is
-# is applied by 05_apply_final_model.R.  The retrained artifact is written to
+# is applied by 03_apply_final_model.R.  The retrained artifact is written to
 # model/demo_retrained.cbm and is intentionally git-ignored.
 
 suppressPackageStartupMessages({
@@ -21,7 +21,7 @@ splits <- split_cohort(df)
 train <- splits$train
 
 # The public feature names are used for the retrained demo model; the locked
-# model's adapter is in 05_apply_final_model.R.
+# model's adapter is in 03_apply_final_model.R.
 train_pool <- catboost.load_pool(
   data = data.frame(
     PAS_Macrophages = factor(train$PAS_Macrophages, levels = c(0, 1, 2)),

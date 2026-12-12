@@ -1,5 +1,5 @@
 #!/usr/bin/env Rscript
-# 03_features.R -- assemble the analysis-ready feature table.
+# 02_features.R -- assemble the analysis-ready feature table.
 #
 # This script validates the synthetic analysis-ready table, writes one file per
 # split, and produces descriptive feature summaries.

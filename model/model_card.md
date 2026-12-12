@@ -73,7 +73,7 @@ Hyperparameter selection was performed within the development cohort. The run us
 the internal test cohort as the CatBoost test pool; this is the model-selection step
 that makes the internal-test performance optimistic. The external cohort was not used
 for tuning or selection. The training-only 5-fold CV implementation in
-`05_model/05_train_catboost.R` is the pattern to use for an unbiased internal estimate.
+`03_model/03_train_catboost.R` is the pattern to use for an unbiased internal estimate.
 
 ## 6. Model-selection caveat
 
@@ -111,7 +111,7 @@ newdata$predicted_probability <- catboost.predict(
 )
 ```
 
-The R path is wrapped by `05_model/05_apply_final_model.R` and `Rscript run_all.R`.
+The R path is wrapped by `03_model/03_apply_final_model.R` and `Rscript run_all.R`.
 
 ## 8. Reproducibility and parity
 

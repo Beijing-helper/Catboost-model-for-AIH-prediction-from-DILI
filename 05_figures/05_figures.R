@@ -1,5 +1,5 @@
 #!/usr/bin/env Rscript
-# 08_figures.R -- analysis figures from the locked model.
+# 05_figures.R -- analysis figures from the locked model.
 #
 # All figures are generated from the synthetic demonstrator cohort.  They are
 # deliberately labelled "synthetic demo" so they cannot be mistaken for the

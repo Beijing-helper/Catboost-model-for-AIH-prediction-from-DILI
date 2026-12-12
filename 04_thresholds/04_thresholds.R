@@ -1,5 +1,5 @@
 #!/usr/bin/env Rscript
-# 06_thresholds.R -- operating-point selection and sensitivity analysis.
+# 04_thresholds.R -- operating-point selection and sensitivity analysis.
 #
 # The locked model outputs a probability.  This script:
 #   1. sweeps a threshold grid for each split;

@@ -20,13 +20,24 @@ REPO_ROOT <- if (!is.na(script_path)) {
 assign("REPO_ROOT", REPO_ROOT, envir = .GlobalEnv)
 setwd(REPO_ROOT)
 
+required_dirs <- c("01_qc", "02_features", "03_model", "04_thresholds", "05_figures")
+missing_dirs <- required_dirs[!dir.exists(file.path(REPO_ROOT, required_dirs))]
+if (length(missing_dirs) > 0) {
+  stop(
+    "run_all.R must be run from a full repository checkout. Missing: ",
+    paste(missing_dirs, collapse = ", "),
+    ". Run: cd /path/to/Catboost-model-for-AIH-prediction-from-DILI && Rscript run_all.R",
+    call. = FALSE
+  )
+}
+
 message("Repository root: ", REPO_ROOT)
 message("R: ", R.version.string)
 
 steps <- c(
   "01_qc/01_qc.R",
-  "03_features/03_build_feature_table.R",
-  "05_model/05_train_catboost.R"
+  "02_features/02_build_feature_table.R",
+  "03_model/03_train_catboost.R"
 )
 
 if (nzchar(Sys.which("python3"))) {
@@ -37,8 +48,8 @@ if (nzchar(Sys.which("python3"))) {
   }
 }
 
-steps <- c(steps, "05_model/05_apply_final_model.R", "06_thresholds/06_thresholds.R")
-if (!skip_figures) steps <- c(steps, "08_figures/08_figures.R")
+steps <- c(steps, "03_model/03_apply_final_model.R", "04_thresholds/04_thresholds.R")
+if (!skip_figures) steps <- c(steps, "05_figures/05_figures.R")
 
 for (step in steps) {
   message("\n================================================================")
