@@ -25,7 +25,7 @@ standard-library scorer (`model/catboost_model_pure.py`), validated against CatB
 
 ```r
 library(catboost)
-model <- catboost.load_model("catboost_model.cbm")
+model <- catboost.load_model("model/catboost_model.cbm")
 
 newdata <- data.frame(
   PAS_.Macrophages = factor("1", levels = c("0", "1", "2")),  # 0 absent, 1 scattered, 2 clustered
@@ -44,17 +44,15 @@ uses `PAS_Macrophages`. The adapter is in `R/utils.R`. To run the whole pipeline
 |---|---|
 | `01_qc/` | Schema, missingness, duplicate-ID and split-integrity checks |
 | `03_features/` | Build the model-ready feature table |
-| `04_regression/` | Univariable and multivariable logistic-regression benchmarks |
 | `05_model/` | Train CatBoost on the synthetic split; apply the frozen model |
 | `06_thresholds/` | Threshold sweep and fixed-threshold sensitivity analysis |
-| `07_subgroups/` | Exploratory subgroup analyses |
 | `08_figures/` | ROC, calibration, decision-curve and feature-importance figures |
 | `model/` | Frozen model, pure-Python scorer, manifest, model card |
 | `data/` | Synthetic cohort (180 rows), generator and data note |
 | `data_dictionary.csv` | Field definitions |
 | `quickstart/` | Dependency-free demo and model-parity check |
 | `tests/` | Schema, parity and end-to-end tests |
-| `run_all.R` | Run 01, 03–08 in order |
+| `run_all.R` | Run 01_qc, 03_features, 05_model, 06_thresholds and 08_figures in order |
 
 ## Model
 
@@ -78,7 +76,7 @@ of the original training, internal-validation or external-validation datasets.
 The synthetic cohort has 180 rows and matches `data_dictionary.csv`. It was generated
 from a transparent latent-class model with fixed seeds and is calibrated to give a
 realistic AUC for software verification. It is not a copy of patient data and must not
-be used to estimate model performance, prevalence or subgroup effects.
+be used to estimate model performance or prevalence.
 
 ## Reproducibility checks
 

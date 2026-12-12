@@ -26,7 +26,6 @@ message("R: ", R.version.string)
 steps <- c(
   "01_qc/01_qc.R",
   "03_features/03_build_feature_table.R",
-  "04_regression/04_logistic_regression.R",
   "05_model/05_train_catboost.R"
 )
 
@@ -38,7 +37,7 @@ if (nzchar(Sys.which("python3"))) {
   }
 }
 
-steps <- c(steps, "05_model/05_apply_final_model.R", "06_thresholds/06_thresholds.R", "07_subgroups/07_subgroups.R")
+steps <- c(steps, "05_model/05_apply_final_model.R", "06_thresholds/06_thresholds.R")
 if (!skip_figures) steps <- c(steps, "08_figures/08_figures.R")
 
 for (step in steps) {
@@ -57,11 +56,9 @@ message("Key outputs:")
 for (f in c(
   "results/qc_report.csv",
   "results/baseline_by_split.csv",
-  "results/logistic_regression.csv",
   "results/performance_locked_model_R.csv",
   "results/performance_demo.csv",
   "results/thresholds.csv",
-  "results/subgroups.csv",
   "results/feature_importance_locked_model.csv",
   "results/model_parity_R_vs_python.csv"
 )) {

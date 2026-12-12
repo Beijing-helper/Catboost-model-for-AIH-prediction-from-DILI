@@ -27,7 +27,7 @@ The parameters and random seeds below were chosen **once** so that the locked
 model (``model/catboost_model.cbm``) returns a realistic AUC range.  This makes
 the fixture useful as a software regression test.  It is *not* a validation
 cohort, it contains no patient data, and it must never be used to estimate
-performance, prevalence, or subgroup effects.
+performance or prevalence.
 
 No patient-level data, pathology image, or medical record is used here.
 All identifiers are synthetic (``SYN-T-001``, ``SYN-V-001``, ``SYN-E-001``).
