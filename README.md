@@ -25,7 +25,7 @@ standard-library scorer (`model/catboost_model_pure.py`), validated against CatB
 
 ```r
 library(catboost)
-model <- catboost.load_model("model/catboost_model.cbm")
+model <- catboost.load_model("catboost_model.cbm")
 
 newdata <- data.frame(
   PAS_.Macrophages = factor("1", levels = c("0", "1", "2")),  # 0 absent, 1 scattered, 2 clustered
