@@ -9,7 +9,7 @@ from two histopathological features, together with the code needed to apply it.
 ## Quickstart (no dependencies)
 
 ```bash
-git clone https://github.com/849160181-design/Catboost-model-for-AIH-prediction-from-DILI.git
+git clone https://github.com/Beijing-helper/Catboost-model-for-AIH-prediction-from-DILI.git
 cd Catboost-model-for-AIH-prediction-from-DILI
 ./quickstart/run_demo.sh
 ```
